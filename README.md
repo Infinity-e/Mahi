@@ -189,3 +189,5 @@ React 18 · TypeScript · Vite 6 · Framer Motion · Lucide icons · Google Font
 ---
 
 *I made this because you matter to me. I'm sorry for my part in what happened. I hope this makes you feel cared for, and I want the effort I make afterward to matter even more than this page.*
+#   N u p u r - s - M a m - b i r t h d a y -  
+ 
