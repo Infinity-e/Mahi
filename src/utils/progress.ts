@@ -1,11 +1,11 @@
-import type { SceneId } from '../data/experience'
+export type GenericSceneId = string
 
 export interface ProgressScene {
-  id: SceneId
+  id: GenericSceneId
   weight: number
 }
 
-export function computeProgress(completed: SceneId[], scenes: ProgressScene[]): number {
+export function computeProgress(completed: GenericSceneId[], scenes: ProgressScene[]): number {
   if (scenes.length === 0) return 0
   const totalWeight = scenes.reduce((sum, s) => sum + s.weight, 0)
   if (totalWeight <= 0) return 0
@@ -27,15 +27,15 @@ export function milestoneFor(
 }
 
 export function nextUnvisited(
-  scenes: { id: SceneId }[],
-  completed: SceneId[],
-): SceneId | null {
+  scenes: { id: GenericSceneId }[],
+  completed: GenericSceneId[],
+): GenericSceneId | null {
   for (const s of scenes) {
     if (!completed.includes(s.id)) return s.id
   }
   return null
 }
 
-export function sceneIndexOf(scenes: { id: SceneId }[], id: SceneId): number {
+export function sceneIndexOf(scenes: { id: GenericSceneId }[], id: GenericSceneId): number {
   return scenes.findIndex((s) => s.id === id)
 }

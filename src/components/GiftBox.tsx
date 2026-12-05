@@ -4,6 +4,7 @@ interface GiftBoxProps {
   state: 'closed' | 'opening' | 'opened'
   recipient: string
   reducedMotion: boolean
+  onOpen: () => void
 }
 
 const boxVariants = {
@@ -37,8 +38,13 @@ const letterVariants = {
 
 const riseHearts = [0, 1, 2, 3, 4, 5]
 
-export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
-  const transition = { duration: 1.1, ease: [0.22, 1, 0.36, 1] as const }
+export function GiftBox({
+  state,
+  recipient,
+  reducedMotion,
+  onOpen,
+}: GiftBoxProps) {
+  const transition = { duration: reducedMotion ? 0.1 : 1.1, ease: [0.22, 1, 0.36, 1] as const }
 
   return (
     <div
@@ -47,14 +53,20 @@ export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
         width: 'min(320px, 78vw)',
         aspectRatio: '240 / 220',
         margin: '0 auto',
+        cursor: 'pointer',
       }}
+      role="button"
+      tabIndex={0}
+      onClick={state === 'closed' ? onOpen : undefined}
+      onKeyDown={(e) => state === 'closed' && (e.key === 'Enter' || e.key === ' ') && onOpen()}
+      aria-label={`Birthday gift for ${recipient}`}
     >
       <motion.div
         aria-hidden="true"
         variants={glowVariants}
         initial={false}
         animate={state}
-        transition={{ duration: 1.4, ease: 'easeOut' }}
+        transition={{ duration: reducedMotion ? 0.1 : 1.4, ease: 'easeOut' }}
         style={{
           position: 'absolute',
           inset: '12% 8% 4%',
@@ -117,7 +129,7 @@ export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
             variants={bowVariants}
             initial={false}
             animate={state}
-            transition={{ duration: 0.7, ease: 'easeIn' }}
+            transition={{ duration: reducedMotion ? 0.1 : 0.7, ease: 'easeIn' }}
             style={{ transformOrigin: '120px 92px' }}
           >
             <ellipse cx="102" cy="80" rx="17" ry="11" fill="url(#ribbon)" transform="rotate(-24 102 80)" />
@@ -133,7 +145,7 @@ export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
           variants={letterVariants}
           initial={false}
           animate={state}
-          transition={{ ...transition, delay: 0.55 }}
+          transition={{ ...transition, delay: reducedMotion ? 0.1 : 0.55 }}
           style={{
             position: 'absolute',
             left: '50%',
@@ -167,7 +179,7 @@ export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
             className="handwriting"
             style={{ fontSize: '0.95rem', color: 'var(--ink-soft)', display: 'block', marginTop: 6 }}
           >
-            a little world, made for you
+            a little birthday world, made for you
           </span>
         </motion.div>
       )}
@@ -184,7 +196,7 @@ export function GiftBox({ state, recipient, reducedMotion }: GiftBoxProps) {
               scale: [0.4, 1, 0.8],
               x: [0, (i - 2.5) * 22, (i - 2.5) * 30],
             }}
-            transition={{ duration: 1.8, delay: 0.5 + i * 0.14, ease: 'easeOut' }}
+            transition={{ duration: reducedMotion ? 0.1 : 1.8, delay: (reducedMotion ? 0.1 : 0.5) + i * 0.14, ease: 'easeOut' }}
             style={{
               position: 'absolute',
               left: '50%',

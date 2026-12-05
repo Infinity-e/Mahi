@@ -2,20 +2,19 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { ArrowRight, RefreshCw } from 'lucide-react'
 import { SceneHeader } from '../components/SceneHeader'
 import { SceneNav } from '../components/SceneNav'
-import { MoodArt } from '../components/MoodArt'
-import { useExperience } from '../state/ExperienceContext'
+import { MagneticCard } from '../components/MagneticCard'
+import { useBirthday } from '../state/BirthdayContext'
 import { sounds } from '../audio/soundEngine'
-import type { MoodId } from '../data/experience'
+import type { MoodId } from '../data/birthday'
 
 export function MoodGardenScene() {
-  const { config, mood, selectMood, markComplete, navigate, back, next, soundOn } =
-    useExperience()
+  const { config, mood, selectMood, markComplete, navigate, back, next, soundOn } = useBirthday()
 
   const selected = config.moods.find((m) => m.id === mood)
 
   const choose = (id: MoodId) => {
     selectMood(id)
-    markComplete('moods')
+    markComplete('moodGarden')
     if (soundOn) sounds.pluck()
   }
 
@@ -24,32 +23,36 @@ export function MoodGardenScene() {
       <SceneHeader
         kicker={config.scenes[2].kicker}
         title={config.scenes[2].title}
-        subtitle="Before I say anything more, how are you feeling right now? You don't have to make it easier for me. Just choose whatever feels closest."
+        subtitle="Before I say anything more, how are you feeling today? You don't have to make it easier for me. Just choose whatever feels closest."
       />
 
       <div className="mood-grid" style={{ marginTop: 24 }} role="group" aria-label="Choose how you feel">
         {config.moods.map((m, i) => (
-          <motion.button
+          <motion.div
             key={m.id}
-            type="button"
-            className={`mood-card ${mood === m.id ? 'selected' : ''}`}
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: i * 0.07, duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-            onClick={() => choose(m.id)}
-            aria-pressed={mood === m.id}
-            aria-label={m.label}
           >
-            <span className="mood-visual">
-              <MoodArt visual={m.visual} />
-            </span>
-            <span className="mood-label">{m.label}</span>
-            {mood === m.id && (
-              <span className="chip" style={{ fontSize: '0.68rem' }}>
-                feeling chosen
-              </span>
-            )}
-          </motion.button>
+            <MagneticCard
+              className={`mood-card ${mood === m.id ? 'selected' : ''}`}
+              onClick={() => choose(m.id)}
+              aria-label={m.label}
+              aria-pressed={mood === m.id}
+            >
+              <div className="mood-emoji" aria-hidden="true">{m.emoji}</div>
+              <span className="mood-label">{m.label}</span>
+              {mood === m.id && (
+                <motion.span
+                  className="chip selected-chip"
+                  initial={{ opacity: 0, scale: 0.8 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                >
+                  feeling chosen
+                </motion.span>
+              )}
+            </MagneticCard>
+          </motion.div>
         ))}
       </div>
 
@@ -90,11 +93,11 @@ export function MoodGardenScene() {
       <SceneNav
         onBack={back}
         onSkip={() => {
-          markComplete('moods')
+          markComplete('moodGarden')
           next()
         }}
         onContinue={() => {
-          markComplete('moods')
+          markComplete('moodGarden')
           next()
         }}
       />

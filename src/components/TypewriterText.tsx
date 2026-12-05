@@ -30,16 +30,15 @@ export function TypewriterText({
 
   return (
     <div>
-      <span
+      <pre
         className={`typewriter ${className ?? ''}`}
         aria-hidden={phase !== 'done'}
-        style={{ display: 'block' }}
       >
         {displayed}
         {phase !== 'done' && (
           <span className="typewriter-caret" aria-hidden="true" />
         )}
-      </span>
+      </pre>
       <span className="visually-hidden">{ariaLabel ?? text}</span>
       {phase !== 'done' && (
         <div style={{ marginTop: 16 }}>

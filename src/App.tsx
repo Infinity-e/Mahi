@@ -1,45 +1,35 @@
 import { AnimatePresence, motion } from 'framer-motion'
-import { ExperienceProvider, useExperience } from './state/ExperienceContext'
-import { Header } from './components/Header'
-import { OpeningScene } from './scenes/OpeningScene'
-import { HandwritingScene } from './scenes/HandwritingScene'
+import { BirthdayProvider, useBirthday } from './state/BirthdayContext'
+import { BirthdayTimeline } from './components/BirthdayTimeline'
+import { GiftUnwrapScene } from './scenes/GiftUnwrapScene'
+import { BirthdayTimelineScene } from './scenes/BirthdayTimelineScene'
 import { MoodGardenScene } from './scenes/MoodGardenScene'
-import { LetterScene } from './scenes/LetterScene'
-import { TeddyWorldScene } from './scenes/TeddyWorldScene'
-import { HiddenNotesScene } from './scenes/HiddenNotesScene'
-import { MessageWallScene } from './scenes/MessageWallScene'
-import { ShayariScene } from './scenes/ShayariScene'
-import { ScrapbookScene } from './scenes/ScrapbookScene'
-import { OpenWhenScene } from './scenes/OpenWhenScene'
-import { SmileMissionScene } from './scenes/SmileMissionScene'
-import { VoiceNoteScene } from './scenes/VoiceNoteScene'
-import { CouponsScene } from './scenes/CouponsScene'
-import { HeartUniverseScene } from './scenes/HeartUniverseScene'
-import { FinalScene } from './scenes/FinalScene'
-import type { SceneId } from './data/experience'
+import { PersonalLetterScene } from './scenes/PersonalLetterScene'
+import { MakerspaceMemoriesScene } from './scenes/MakerspaceMemoriesScene'
+import { WisdomCarouselScene } from './scenes/WisdomCarouselScene'
+import { GiftCouponsScene } from './scenes/GiftCouponsScene'
+import { TeamWishesScene } from './scenes/TeamWishesScene'
+import { CandleWishScene } from './scenes/CandleWishScene'
+import { ClosingScene } from './scenes/ClosingScene'
+import type { SceneId } from './data/birthday'
 
 const SCENE_COMPONENTS: Record<SceneId, () => JSX.Element> = {
-  opening: OpeningScene,
-  handwriting: HandwritingScene,
-  moods: MoodGardenScene,
-  letter: LetterScene,
-  teddies: TeddyWorldScene,
-  notes: HiddenNotesScene,
-  wall: MessageWallScene,
-  shayari: ShayariScene,
-  scrapbook: ScrapbookScene,
-  openWhen: OpenWhenScene,
-  mission: SmileMissionScene,
-  voiceNote: VoiceNoteScene,
-  coupons: CouponsScene,
-  heartUniverse: HeartUniverseScene,
-  final: FinalScene,
+  giftUnwrap: GiftUnwrapScene,
+  birthdayTimeline: BirthdayTimelineScene,
+  moodGarden: MoodGardenScene,
+  personalLetter: PersonalLetterScene,
+  makerspaceMemories: MakerspaceMemoriesScene,
+  wisdomCarousel: WisdomCarouselScene,
+  giftCoupons: GiftCouponsScene,
+  teamWishes: TeamWishesScene,
+  candleWish: CandleWishScene,
+  closing: ClosingScene,
 }
 
-function Experience() {
-  const { currentScene } = useExperience()
+function BirthdayExperience() {
+  const { currentScene } = useBirthday()
   const SceneComponent = SCENE_COMPONENTS[currentScene]
-  const isOpening = currentScene === 'opening'
+  const isOpening = currentScene === 'giftUnwrap'
 
   return (
     <>
@@ -62,36 +52,22 @@ function Experience() {
 
 function HeaderShell() {
   const {
-    scenes,
-    currentScene,
-    completed,
-    progress,
-    milestoneLabel,
     soundOn,
     toggleSound,
-    navigate,
-    replay,
-  } = useExperience()
+  } = useBirthday()
 
   return (
-    <Header
-      scenes={scenes}
-      currentScene={currentScene}
-      completed={completed}
-      progress={progress}
-      milestoneLabel={milestoneLabel}
+    <BirthdayTimeline
       soundOn={soundOn}
       onToggleSound={toggleSound}
-      onNavigate={navigate}
-      onReplay={replay}
     />
   )
 }
 
 export default function App() {
   return (
-    <ExperienceProvider initialScene="opening">
-      <Experience />
-    </ExperienceProvider>
+    <BirthdayProvider initialScene="giftUnwrap">
+      <BirthdayExperience />
+    </BirthdayProvider>
   )
 }

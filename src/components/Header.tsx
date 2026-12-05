@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import { Heart, Menu, X, RotateCcw } from 'lucide-react'
 import { EffortMeter } from './EffortMeter'
 import { SoundToggle } from './SoundToggle'
-import type { SceneId } from '../data/experience'
+import type { SceneId } from '../data/birthday'
 
 interface HeaderProps {
   scenes: { id: SceneId; title: string }[]

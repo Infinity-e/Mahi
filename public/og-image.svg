@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FFF8F0"/>
+      <stop offset="1" stop-color="#FFF0E8"/>
+    </linearGradient>
+    <linearGradient id="pink" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#F5C7D2"/>
+      <stop offset="1" stop-color="#E88FA7"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#E7C58A"/>
+      <stop offset="1" stop-color="#F3D9A8"/>
+    </linearGradient>
+    <linearGradient id="flame" x1="0" y1="1" x2="0" y2="0">
+      <stop offset="0" stop-color="#FFD700"/>
+      <stop offset="0.5" stop-color="#FF8C00"/>
+      <stop offset="1" stop-color="#FF4500"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg)"/>
+  <ellipse cx="600" cy="580" rx="400" ry="80" fill="#F5C7D2" opacity="0.15"/>
+  <rect x="420" y="280" width="360" height="220" rx="20" fill="url(#pink)"/>
+  <rect x="420" y="280" width="360" height="220" rx="20" fill="none" stroke="#E88FA7" stroke-width="8"/>
+  <rect x="580" y="220" width="40" height="100" fill="url(#pink)"/>
+  <rect x="480" y="320" width="240" height="30" rx="15" fill="url(#gold)" opacity="0.8"/>
+  <path d="M600 220 Q560 180 600 140 Q640 180 600 220" fill="url(#flame)" opacity="0.95"/>
+  <text x="600" y="550" font-family="Georgia, serif" font-size="48" font-weight="500" fill="#C45A7A" text-anchor="middle">Happy birthday nupur mam 🎂</text>
+  <text x="600" y="600" font-family="Georgia, serif" font-size="24" fill="#6B5B5B" text-anchor="middle" opacity="0.8">A little birthday world from Vipin</text>
+</svg>
